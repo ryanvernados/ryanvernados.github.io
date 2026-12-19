@@ -1,57 +1,23 @@
-export function executeCommand(command: string): string {
-  const trimmedCommand = command.trim();
+import { commands } from "./commands";
+import { parseCommand } from "./parseCommand";
 
-  switch (trimmedCommand) {
-    case "help":
-      return [
-        "Available commands:",
-        "",
-        "help       Show available commands",
-        "whoami     Display my name",
-        "ls         List available files",
-        "pwd        Print working directory",
-        "about      Display my introduction",
-        "date       Display the current date",
-        "clear      Clear the terminal",
-      ].join("\n");
+import type { CommandContext } from "@/types/terminal";
 
-    case "whoami":
-      return "Ryan Vernados";
+export function executeCommand(
+  input: string,
+  context: CommandContext
+): string {
+  const { name, args } = parseCommand(input);
 
-    case "ls":
-      return [
-        "about",
-        "education",
-        "experience",
-        "projects",
-        "blog",
-        "contact",
-        "README.md",
-      ].join("\n");
-
-    case "pwd":
-      return "/home/ryan";
-
-    case "about":
-      return [
-        "Ryan Vernados",
-        "Undergraduate at the National University of Singapore",
-        "",
-        "Interests:",
-        "- Robotics",
-        "- Embedded Systems",
-        "- Computer Vision",
-        "- Software Engineering",
-        "- Quantitative Finance",
-      ].join("\n");
-
-    case "date":
-      return new Date().toString();
-
-    case "":
-      return "";
-
-    default:
-      return `bash: ${trimmedCommand}: command not found`;
+  if (!name) {
+    return "";
   }
+
+  if (!Object.hasOwn(commands, name)) {
+    return `bash: ${name}: command not found`;
+  }
+
+  const command = commands[name];
+
+  return command.execute(args, context);
 }

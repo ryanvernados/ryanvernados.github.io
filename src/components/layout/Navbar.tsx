@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Terminal, Sun, Search } from "lucide-react";
 
-import { navItems } from "@/src/data/navigation";
+import { navItems } from "@/data/navigation";
 
 export default function Navbar() {
     const pathname = usePathname();

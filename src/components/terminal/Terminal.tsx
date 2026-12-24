@@ -36,41 +36,42 @@ export default function Terminal() {
 
     const scrollRef = useRef<HTMLDivElement>(null);
 
-    const nextId = useRef(0);
+    //
+    const nextId = useRef(1);
 
   // Execute a command
     function handleCommand(command: string) {
-    const trimmedCommand = command.trim();
+        const trimmedCommand = command.trim();
 
-    const updatedHistory = trimmedCommand
-        ? [...commandHistory, trimmedCommand]
-        : commandHistory;
+        const updatedHistory = trimmedCommand
+            ? [...commandHistory, trimmedCommand]
+            : commandHistory;
 
-    if (trimmedCommand) {
-        setCommandHistory(updatedHistory);
-    }
+        if (trimmedCommand) {
+            setCommandHistory(updatedHistory);
+        }
 
-    if (trimmedCommand === "clear") {
-        setHistory([]);
-        return;
-    }
+        if (trimmedCommand === "clear") {
+            setHistory([]);
+            return;
+        }
 
-    const output = executeCommand(trimmedCommand, {
-        directory,
-        history: updatedHistory,
-    });
+        const output = executeCommand(trimmedCommand, {
+            directory,
+            history: updatedHistory,
+        });
 
-    const newEntry: TerminalEntry = {
-        id: nextId.current++,
-        command,
-        output,
-        directory,
-    };
+        const newEntry: TerminalEntry = {
+            id: nextId.current++,
+            command,
+            output,
+            directory,
+        };
 
-    setHistory((previousHistory) => [
-        ...previousHistory,
-        newEntry,
-    ]);
+        setHistory((previousHistory) => [
+            ...previousHistory,
+            newEntry,
+        ]);
     }
 
     // Toggle terminal size
@@ -160,9 +161,11 @@ export default function Terminal() {
             <TerminalHistory history={history} />
 
             <TerminalInput
-            directory={directory}
-            onCommand={handleCommand}
-            inputRef={inputRef}
+                directory={directory}
+                onCommand={handleCommand}
+                inputRef={inputRef}
+                commandHistory={commandHistory}
+                onClear={() => setHistory([])}
             />
         </div>
         </section>

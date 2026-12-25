@@ -5,6 +5,8 @@ import Tag from "@/components/ui/Tag";
 import { interests } from "@/data/interests";
 
 import PageContainer from "@/components/layout/PageContainer";
+import { socials } from "@/data/socials";
+import SocialLink from "@/components/ui/SocialLink";
 
 export default function AboutPage() {
     return (
@@ -77,6 +79,26 @@ export default function AboutPage() {
                             <Tag
                                 key={interest}
                                 label={interest}
+                            />
+                        ))}
+                    </div>
+                </section>
+
+
+                {/* Social links */}
+                <section className="space-y-4">
+                    <h2 className="text-xl font-semibold text-primary">
+                        ~/connect
+                    </h2>
+
+                    <div className="flex flex-wrap gap-6">
+                        {socials.map((social) => (
+                            <SocialLink
+                                key={social.label}
+                                label={social.label}
+                                href={social.href}
+                                icon={social.icon}
+                                external={social.external}
                             />
                         ))}
                     </div>
